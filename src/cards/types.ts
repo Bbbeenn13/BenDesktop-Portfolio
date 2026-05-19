@@ -1,0 +1,63 @@
+/**
+ * Card types derived from the registry.
+ * This file re-exports types from the registry for convenience.
+ */
+
+export type {
+  // Card content types
+  AboutCardContent,
+  // Card instance types
+  AboutCardInstance,
+  // Interaction policy types
+  ActivationType,
+  BaseCardInstance,
+  // Utility types
+  CardContentByKind,
+  CardDefinition,
+  CardInstance,
+  CardKind,
+  CoverCardContent,
+  CoverCardInstance,
+  DragPolicy,
+  EmailCardContent,
+  EmailCardInstance,
+  Experience,
+  FunProjectCardContent,
+  FunProjectCardInstance,
+  FunProjectItem,
+  ImageCardContent,
+  ImageCardInstance,
+  InteractionPolicy,
+  LazyCardDefinition,
+  MacbookCardContent,
+  MacbookCardInstance,
+  MediaContainerEffect,
+  ProfilePicCardContent,
+  ProfilePicCardInstance,
+  ProjectCardContent,
+  ProjectCardInstance,
+  ResumeCardInstance,
+  ResumeData,
+  ResumeEducation,
+  ResumeHeader,
+  SkillCategory,
+  SocialsCardContent,
+  SocialsCardInstance,
+  StickyNoteCardContent,
+  StickyNoteCardInstance,
+  SwagCoverCardContent,
+  SwagCoverCardInstance,
+  TextCardContent,
+  TextCardInstance,
+  VideoCardContent,
+  VideoCardInstance,
+} from "./registry";
+
+// biome-ignore lint/performance/noBarrelFile: Intentional barrel file for organized exports
+export {
+  CARD_REGISTRY,
+  getCardKinds,
+  getInteractionPolicy,
+  hasActivationType,
+  isCardKind,
+} from "./registry";

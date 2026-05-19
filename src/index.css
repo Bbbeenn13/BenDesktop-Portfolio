@@ -1,0 +1,245 @@
+@import url("https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Playpen+Sans&display=swap");
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-sans: "Google Sans", sans-serif;
+  --font-hand: "Playpen Sans", sans-serif;
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background1: var(--background1);
+  --color-background2: var(--background2);
+  --color-background3: var(--background3);
+  --color-background4: var(--background4);
+  --color-foreground1: var(--foreground1);
+  --color-foreground2: var(--foreground2);
+  --color-accent: var(--accent);
+  --color-border: var(--border);
+  --color-ring: var(--accent);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background1: #ffffff;
+  --background2: color-mix(
+    in srgb,
+    var(--background1) 100%,
+    var(--foreground1) 3%
+  );
+  --background3: color-mix(
+    in srgb,
+    var(--background2) 100%,
+    var(--foreground1) 5%
+  );
+  --background4: color-mix(
+    in srgb,
+    var(--background3) 100%,
+    var(--foreground1) 5%
+  );
+  --foreground1: #26251f;
+  --foreground2: color-mix(in srgb, var(--foreground1) 40%, transparent);
+  --accent: #e35b28;
+  --border: color-mix(in srgb, var(--foreground1) 10%, transparent);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background1 text-foreground1;
+    position: relative;
+    overflow: hidden;
+  }
+
+  button {
+    @apply select-none;
+  }
+
+  ::selection {
+    @apply bg-foreground1/20;
+  }
+}
+
+/* 视频背景 - 使用伪元素方式（已禁用，现在使用 VideoBackground 组件） */
+/*
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background-color: var(--background1);
+  background-image: url('/background-image.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  opacity: 0.15;
+  pointer-events: none;
+}
+*/
+
+/* Alternative: Use actual video element for better performance */
+/* Uncomment below to use <video> instead of pseudo-element */
+/*
+#video-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  object-fit: cover;
+  opacity: 0.3;
+  pointer-events: none;
+}
+*/
+
+/* Canvas-specific styles */
+@layer utilities {
+  /* Hide scrollbars */
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Disable text selection for better UX */
+  .select-none-important {
+    user-select: none !important;
+    -webkit-user-select: none !important;
+  }
+
+  /* Smooth cursor transitions */
+  .cursor-smooth {
+    cursor: grab;
+    transition: cursor 0.1s ease;
+  }
+
+  .cursor-smooth:active {
+    cursor: grabbing;
+  }
+
+  .canvas-hover-target {
+    transition: none;
+  }
+
+  .project-card-frame {
+    box-shadow: var(--project-card-shadow);
+    transition: box-shadow 160ms ease;
+  }
+
+  .project-card-frame:hover {
+    box-shadow: var(--project-card-hover-shadow);
+  }
+
+  .cover-card-frame {
+    box-shadow: 0 5px 12px rgba(15, 23, 42, 0.12);
+    transition: box-shadow 160ms ease;
+  }
+
+  .cover-card-frame:hover {
+    box-shadow: 0 9px 20px rgba(15, 23, 42, 0.15);
+  }
+
+  /* Custom shadows for premium feel */
+  .shadow-3xl {
+    box-shadow: 0 20px 60px -15px rgba(0, 0, 0, 0.4);
+  }
+
+  .shadow-4xl {
+    box-shadow: 0 25px 80px -15px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* Ensure full viewport usage */
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+/* ============================================================================
+   Signal Tear Effects - 信号撕裂效果（简洁风格）
+   ============================================================================ */
+
+/* 信号撕裂线条 - 缓慢的故障条移动 */
+@keyframes signal-tear {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(15px);
+    opacity: 0.6;
+  }
+  90% {
+    opacity: 0.3;
+  }
+}
+
+/* 边缘信号干扰 - 偶尔的横向偏移 */
+@keyframes edge-glitch {
+  0%,
+  90%,
+  100% {
+    transform: translateX(0);
+    opacity: 0.1;
+  }
+  92% {
+    transform: translateX(3px);
+    opacity: 0.3;
+  }
+  94% {
+    transform: translateX(-2px);
+    opacity: 0.2;
+  }
+  96% {
+    transform: translateX(1px);
+    opacity: 0.25;
+  }
+}
+
+/* RGB 分离动画 - 静态偏移（无跳动） */
+@keyframes glitch-rgb {
+  0%,
+  100% {
+    transform: translate(0);
+  }
+  50% {
+    transform: translate(-2px, 1px);
+  }
+}
+
+/* 扫描线动画 */
+@keyframes scanlines {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 2px;
+  }
+}
