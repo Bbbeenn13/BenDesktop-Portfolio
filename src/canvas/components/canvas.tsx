@@ -627,8 +627,10 @@ export const Canvas = ({ initialItems }: CanvasProps) => {
     isInteractionLocked ||
     state.expandedStackId !== null ||
     state.focusedItemId !== null;
+  const isCanvasParallaxEnabled = state.expandedStackId === null;
   const canvasParallaxOffset = useHoverParallax({
     activeSmoothing: 0.1,
+    enabled: isCanvasParallaxEnabled,
     idleSmoothing: 0.16,
     maxOffsetPx: 34,
   });
@@ -651,16 +653,27 @@ export const Canvas = ({ initialItems }: CanvasProps) => {
   );
   const canvasParallaxTransform = useMemo(
     () => ({
-      offsetX:
-        (-canvasParallaxOffset.x * CANVAS_PARALLAX_OFFSET_SCALE) /
-        canvasViewport.scale,
-      offsetY:
-        (-canvasParallaxOffset.y * CANVAS_PARALLAX_OFFSET_SCALE) /
-        canvasViewport.scale,
-      rotateX: canvasParallaxOffset.y * CANVAS_PARALLAX_ROTATE_X_SCALE,
-      rotateY: -canvasParallaxOffset.x * CANVAS_PARALLAX_ROTATE_Y_SCALE,
+      offsetX: isCanvasParallaxEnabled
+        ? (-canvasParallaxOffset.x * CANVAS_PARALLAX_OFFSET_SCALE) /
+          canvasViewport.scale
+        : 0,
+      offsetY: isCanvasParallaxEnabled
+        ? (-canvasParallaxOffset.y * CANVAS_PARALLAX_OFFSET_SCALE) /
+          canvasViewport.scale
+        : 0,
+      rotateX: isCanvasParallaxEnabled
+        ? canvasParallaxOffset.y * CANVAS_PARALLAX_ROTATE_X_SCALE
+        : 0,
+      rotateY: isCanvasParallaxEnabled
+        ? -canvasParallaxOffset.x * CANVAS_PARALLAX_ROTATE_Y_SCALE
+        : 0,
     }),
-    [canvasParallaxOffset.x, canvasParallaxOffset.y, canvasViewport.scale]
+    [
+      canvasParallaxOffset.x,
+      canvasParallaxOffset.y,
+      canvasViewport.scale,
+      isCanvasParallaxEnabled,
+    ]
   );
 
   const handleActivateItemById = useCallback(
