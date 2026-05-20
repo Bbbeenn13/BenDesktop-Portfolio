@@ -429,12 +429,12 @@ export const CardStack = ({
                     instantResize={instantResize}
                     onMeasure={(h) => handleCardMeasure(coverWithSize.id, h)}
                   />
-                  {stackTitle && (
-                    <div className="pointer-events-none absolute right-3 bottom-3 max-w-[78%] rounded-md bg-white/85 px-2.5 py-1 font-medium text-[11px] text-foreground1 shadow-sm backdrop-blur">
-                      <span className="block truncate">{stackTitle}</span>
-                    </div>
-                  )}
                 </div>
+                {stackTitle && (
+                  <div className="pointer-events-none absolute top-[calc(100%+24px)] right-0 left-0 mx-auto w-max max-w-full px-2.5 py-1 font-medium text-[11px] text-foreground1">
+                    <span className="block truncate">{stackTitle}</span>
+                  </div>
+                )}
               </motion.div>
             )}
             {projectsWithSizes.map((card, index) => {
