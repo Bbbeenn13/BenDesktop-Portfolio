@@ -154,7 +154,13 @@ export const SwagGroup = ({
         onDragEnd?.();
       },
     });
-  const hoverPerspective = useStackHoverPerspective({
+  const globalHoverPerspective = useStackHoverPerspective({
+    enabled: !isDragging,
+    maxLiftPx: 0.9,
+    maxRotateDeg: 0.12,
+    perspectivePx: 1400,
+  });
+  const coverHoverPerspective = useStackHoverPerspective({
     enabled: !isDragging,
     maxLiftPx: 4,
     maxRotateDeg: 1.2,
@@ -190,6 +196,8 @@ export const SwagGroup = ({
       onMouseDown={handleMouseDown}
       onPointerCancel={handlePointerUp}
       onPointerDown={handlePointerDown}
+      onPointerLeave={globalHoverPerspective.onPointerLeave}
+      onPointerMove={globalHoverPerspective.onPointerMove}
       onPointerUp={handlePointerUp}
       onTouchStart={handleMouseDown}
       ref={setRootRef}
@@ -224,7 +232,10 @@ export const SwagGroup = ({
               }
         }
       >
-        <div className="absolute top-0 left-0 h-full w-full">
+        <div
+          className="absolute top-0 left-0 h-full w-full"
+          style={globalHoverPerspective.style}
+        >
           {/* Cover Card - 灏侀潰鍗＄墖 */}
           <motion.div
             animate={{
@@ -247,8 +258,8 @@ export const SwagGroup = ({
                 clientY: e.clientY,
               };
             }}
-            onPointerLeave={hoverPerspective.onPointerLeave}
-            onPointerMove={hoverPerspective.onPointerMove}
+            onPointerLeave={coverHoverPerspective.onPointerLeave}
+            onPointerMove={coverHoverPerspective.onPointerMove}
             onPointerUp={(e) => {
               const start = cardPointerDownRef.current;
               cardPointerDownRef.current = null;
@@ -278,7 +289,7 @@ export const SwagGroup = ({
               delay: 0.3 + stackIndex * 0.05,
             }}
           >
-            <div className="relative" style={hoverPerspective.style}>
+            <div className="relative" style={coverHoverPerspective.style}>
               <RenderCard
                 card={cardWithSize}
                 instantResize={instantResize}

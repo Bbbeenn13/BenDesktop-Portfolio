@@ -265,7 +265,13 @@ export const CardStack = ({
         }, 500);
       },
     });
-  const hoverPerspective = useStackHoverPerspective({
+  const globalHoverPerspective = useStackHoverPerspective({
+    enabled: !isDragging,
+    maxLiftPx: 0.9,
+    maxRotateDeg: 0.12,
+    perspectivePx: 1400,
+  });
+  const coverHoverPerspective = useStackHoverPerspective({
     enabled: !isDragging,
     maxLiftPx: 4,
     maxRotateDeg: 1.2,
@@ -313,6 +319,8 @@ export const CardStack = ({
         onMouseDown={handleMouseDown}
         onPointerCancel={handlePointerUp}
         onPointerDown={handlePointerDown}
+        onPointerLeave={globalHoverPerspective.onPointerLeave}
+        onPointerMove={globalHoverPerspective.onPointerMove}
         onPointerUp={handlePointerUp}
         onTouchStart={handleMouseDown}
         ref={setRootRef}
@@ -342,7 +350,10 @@ export const CardStack = ({
               : SPRING_PRESETS.quick
           }
         >
-          <div className="absolute top-0 left-0 h-full w-full">
+          <div
+            className="absolute top-0 left-0 h-full w-full"
+            style={globalHoverPerspective.style}
+          >
             {coverWithSize && (
               <motion.div
                 animate={{
@@ -378,8 +389,8 @@ export const CardStack = ({
                     clientY: e.clientY,
                   };
                 }}
-                onPointerLeave={hoverPerspective.onPointerLeave}
-                onPointerMove={hoverPerspective.onPointerMove}
+                onPointerLeave={coverHoverPerspective.onPointerLeave}
+                onPointerMove={coverHoverPerspective.onPointerMove}
                 onPointerUp={(e) => {
                   const start = coverPointerDownRef.current;
                   coverPointerDownRef.current = null;
@@ -419,7 +430,7 @@ export const CardStack = ({
                     // 鍘绘帀鏂囦欢澶瑰舰鐘?mask锛屼娇鐢ㄧ畝鍗曠殑鍦嗚
                     borderRadius: isUploadedCover ? 0 : "40px",
                     overflow: isUploadedCover ? "visible" : "hidden",
-                    ...hoverPerspective.style,
+                    ...coverHoverPerspective.style,
                   }}
                 >
                   <RenderCard
