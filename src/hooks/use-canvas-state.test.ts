@@ -563,6 +563,59 @@ describe("useCanvasState - Actions Identity", () => {
 });
 
 describe("useCanvasState - Persistence", () => {
+  it("persists swagstack cover edits across remount", async () => {
+    await resetPersistence();
+
+    const initialItems = [
+      createMockSwagStack("swag-stack", 0, 0, 1, {
+        id: "swag-stack-cover",
+        kind: "swagcover",
+        size: { width: 100, height: 100 },
+        content: {
+          content: "Original Swag",
+          color: "yellow",
+        },
+      }),
+    ];
+
+    const { result, unmount } = renderHook(() => useCanvasState(initialItems));
+
+    await waitFor(() => {
+      const hydrated = result.current.state.items.get("swag-stack");
+      expect(hydrated?.kind).toBe("swagstack");
+    });
+
+    act(() => {
+      result.current.actions.updateStackCoverContent("swag-stack", {
+        image: "data:image/png;base64,swag-cover",
+      });
+    });
+
+    await waitFor(() => {
+      const updated = result.current.state.items.get("swag-stack");
+      expect(updated?.kind).toBe("swagstack");
+      if (!(updated && updated.kind === "swagstack")) {
+        throw new Error("Expected swag stack state before unmount");
+      }
+      expect(updated.cover.content.image).toBe("data:image/png;base64,swag-cover");
+    });
+
+    unmount();
+
+    const { result: remounted } = renderHook(() => useCanvasState(initialItems));
+
+    await waitFor(() => {
+      const rehydrated = remounted.current.state.items.get("swag-stack");
+      expect(rehydrated?.kind).toBe("swagstack");
+      if (!(rehydrated && rehydrated.kind === "swagstack")) {
+        throw new Error("Expected swag stack after rehydrate");
+      }
+      expect(rehydrated.cover.content.image).toBe(
+        "data:image/png;base64,swag-cover"
+      );
+    });
+  });
+
   it("persists built-in stack content edits and stack item mutations across remount", async () => {
     await resetPersistence();
 

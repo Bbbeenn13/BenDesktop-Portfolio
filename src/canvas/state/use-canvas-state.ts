@@ -1467,19 +1467,41 @@ export const canvasReducer = (
     case "UPDATE_STACK_COVER_CONTENT": {
       const { itemId, content } = action.payload;
       const item = state.items.get(itemId);
-      if (!(item && item.kind === "projectstack")) {
+      if (!(item && item.kind !== "singleitem")) {
         return state;
       }
 
-      const nextImage = content.image ?? item.cover.content.image;
-      const nextCompany = content.company ?? item.cover.content.company;
-      const nextTitle = content.title ?? item.cover.content.title;
+      if (item.kind === "projectstack") {
+        const nextImage = content.image ?? item.cover.content.image;
+        const nextCompany = content.company ?? item.cover.content.company;
+        const nextTitle = content.title ?? item.cover.content.title;
 
-      if (
-        nextImage === item.cover.content.image &&
-        nextCompany === item.cover.content.company &&
-        nextTitle === item.cover.content.title
-      ) {
+        if (
+          nextImage === item.cover.content.image &&
+          nextCompany === item.cover.content.company &&
+          nextTitle === item.cover.content.title
+        ) {
+          return state;
+        }
+
+        const newItems = new Map(state.items);
+        newItems.set(itemId, {
+          ...item,
+          cover: {
+            ...item.cover,
+            content: {
+              ...item.cover.content,
+              image: nextImage,
+              company: nextCompany,
+              title: nextTitle,
+            },
+          },
+        });
+        return { ...state, items: newItems };
+      }
+
+      const nextImage = content.image ?? item.cover.content.image;
+      if (nextImage === item.cover.content.image) {
         return state;
       }
 
@@ -1491,8 +1513,6 @@ export const canvasReducer = (
           content: {
             ...item.cover.content,
             image: nextImage,
-            company: nextCompany,
-            title: nextTitle,
           },
         },
       });
