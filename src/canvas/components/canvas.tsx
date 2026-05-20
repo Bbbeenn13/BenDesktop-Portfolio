@@ -66,8 +66,6 @@ const STACK_CENTERING_TRANSITION = {
   mass: 1.1,
 } as const;
 const CANVAS_PARALLAX_OFFSET_SCALE = 0.68;
-const CANVAS_PARALLAX_ROTATE_X_SCALE = 0.28;
-const CANVAS_PARALLAX_ROTATE_Y_SCALE = 0.34;
 
 const clamp = (value: number, min: number, max: number) =>
   Math.min(max, Math.max(min, value));
@@ -661,12 +659,6 @@ export const Canvas = ({ initialItems }: CanvasProps) => {
         ? (-canvasParallaxOffset.y * CANVAS_PARALLAX_OFFSET_SCALE) /
           canvasViewport.scale
         : 0,
-      rotateX: isCanvasParallaxEnabled
-        ? canvasParallaxOffset.y * CANVAS_PARALLAX_ROTATE_X_SCALE
-        : 0,
-      rotateY: isCanvasParallaxEnabled
-        ? -canvasParallaxOffset.x * CANVAS_PARALLAX_ROTATE_Y_SCALE
-        : 0,
     }),
     [
       canvasParallaxOffset.x,
@@ -1131,7 +1123,7 @@ export const Canvas = ({ initialItems }: CanvasProps) => {
             <div
               className="absolute top-0 left-0 h-full w-full will-change-transform"
               style={{
-                transform: `translate3d(${canvasParallaxTransform.offsetX}px, ${canvasParallaxTransform.offsetY}px, 0) rotateX(${canvasParallaxTransform.rotateX}deg) rotateY(${canvasParallaxTransform.rotateY}deg)`,
+                transform: `translate3d(${canvasParallaxTransform.offsetX}px, ${canvasParallaxTransform.offsetY}px, 0)`,
                 transformOrigin: `${canvasParallaxOrigin.x}px ${canvasParallaxOrigin.y}px`,
               }}
             >

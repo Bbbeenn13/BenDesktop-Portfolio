@@ -157,7 +157,6 @@ export const SwagGroup = ({
   const hoverPerspective = useStackHoverPerspective({
     enabled: !isDragging && !isExpanded,
     maxLiftPx: 1.1,
-    maxRotateDeg: 0.18,
     perspectivePx: 900,
   });
 
