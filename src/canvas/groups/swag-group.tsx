@@ -155,9 +155,10 @@ export const SwagGroup = ({
       },
     });
   const hoverPerspective = useStackHoverPerspective({
-    enabled: !(isDragging || isExpanded),
-    maxLiftPx: 1.1,
-    perspectivePx: 900,
+    enabled: !isDragging,
+    maxLiftPx: 6,
+    maxRotateDeg: 2.2,
+    perspectivePx: 1000,
   });
 
   // 鍚屾椂澶勭悊 pointerdown 浜嬩欢锛岄槻姝㈢敾甯冨钩绉?
@@ -189,8 +190,6 @@ export const SwagGroup = ({
       onMouseDown={handleMouseDown}
       onPointerCancel={handlePointerUp}
       onPointerDown={handlePointerDown}
-      onPointerLeave={hoverPerspective.onPointerLeave}
-      onPointerMove={hoverPerspective.onPointerMove}
       onPointerUp={handlePointerUp}
       onTouchStart={handleMouseDown}
       ref={setRootRef}
@@ -225,10 +224,7 @@ export const SwagGroup = ({
               }
         }
       >
-        <div
-          className="absolute top-0 left-0 h-full w-full"
-          style={hoverPerspective.style}
-        >
+        <div className="absolute top-0 left-0 h-full w-full">
           {/* Cover Card - 灏侀潰鍗＄墖 */}
           <motion.div
             animate={{
@@ -251,6 +247,8 @@ export const SwagGroup = ({
                 clientY: e.clientY,
               };
             }}
+            onPointerLeave={hoverPerspective.onPointerLeave}
+            onPointerMove={hoverPerspective.onPointerMove}
             onPointerUp={(e) => {
               const start = cardPointerDownRef.current;
               cardPointerDownRef.current = null;
@@ -280,7 +278,7 @@ export const SwagGroup = ({
               delay: 0.3 + stackIndex * 0.05,
             }}
           >
-            <div className="relative">
+            <div className="relative" style={hoverPerspective.style}>
               <RenderCard
                 card={cardWithSize}
                 instantResize={instantResize}
