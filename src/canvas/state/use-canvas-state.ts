@@ -14,6 +14,11 @@ import {
   loadCanvasPersistence,
   saveCanvasPersistence,
 } from "@/canvas/persistence/persistence-store";
+import {
+  normalizeStackItemSize,
+  PROJECT_STACK_CARD_SIZE,
+  STACK_COVER_SIZE,
+} from "@/canvas/stack-sizing";
 import type {
   CanvasAction,
   CanvasItem,
@@ -293,14 +298,14 @@ const getItemCollapsedBounds = (
 
   if (item.kind === "projectstack") {
     return {
-      width: item.cover.size.width ?? 240,
-      height: item.cover.size.height ?? 340,
+      width: item.cover.size.width ?? STACK_COVER_SIZE.width,
+      height: item.cover.size.height ?? STACK_COVER_SIZE.height,
     };
   }
 
   return {
-    width: item.cover.size.width ?? 300,
-    height: item.cover.size.height ?? 300,
+    width: item.cover.size.width ?? STACK_COVER_SIZE.width,
+    height: item.cover.size.height ?? STACK_COVER_SIZE.height,
   };
 };
 
@@ -1007,10 +1012,13 @@ export const canvasReducer = (
     case "ADD_ITEM": {
       const newItems = new Map(state.items);
       const newZIndex = state.maxZIndex + 1;
-      newItems.set(action.payload.id, {
-        ...action.payload,
-        zIndex: newZIndex,
-      });
+      newItems.set(
+        action.payload.id,
+        normalizeStackItemSize({
+          ...action.payload,
+          zIndex: newZIndex,
+        })
+      );
       return { ...state, items: newItems, maxZIndex: newZIndex };
     }
 
@@ -1040,7 +1048,7 @@ export const canvasReducer = (
       let maxZIndex = 0;
 
       for (const item of action.payload.initialItems) {
-        initialItemsMap.set(item.id, item);
+        initialItemsMap.set(item.id, normalizeStackItemSize(item));
         maxZIndex = Math.max(maxZIndex, item.zIndex);
       }
 
@@ -1319,8 +1327,8 @@ export const canvasReducer = (
           height: item.cover.size.height,
         };
         const nextCoverSize = scaleSize(item.cover.size, scaleFactor, {
-          width: 240,
-          height: 340,
+          width: STACK_COVER_SIZE.width,
+          height: STACK_COVER_SIZE.height,
         });
         const nextBounds = {
           width: nextCoverSize.width ?? previousBounds.width,
@@ -1345,8 +1353,8 @@ export const canvasReducer = (
               height: card.size.height,
             },
             size: scaleSize(card.size, scaleFactor, {
-              width: 350,
-              height: 360,
+              width: PROJECT_STACK_CARD_SIZE.width,
+              height: PROJECT_STACK_CARD_SIZE.height,
             }),
           })),
         });
@@ -1358,8 +1366,8 @@ export const canvasReducer = (
         height: item.cover.size.height,
       };
       const nextCoverSize = scaleSize(item.cover.size, scaleFactor, {
-        width: 300,
-        height: 300,
+        width: STACK_COVER_SIZE.width,
+        height: STACK_COVER_SIZE.height,
       });
       const nextBounds = {
         width: nextCoverSize.width ?? previousBounds.width,
@@ -1589,7 +1597,7 @@ export const useCanvasState = (initialItems: CanvasItem[] = []) => {
           itemWithSavedContent,
           savedItem?.size
         );
-        itemsMap.set(item.id, hydratedItem);
+        itemsMap.set(item.id, normalizeStackItemSize(hydratedItem));
         maxZIndex = Math.max(
           maxZIndex,
           !shouldResetSavedPosition && typeof savedItem?.zIndex === "number"
@@ -1603,7 +1611,7 @@ export const useCanvasState = (initialItems: CanvasItem[] = []) => {
         for (const item of customItems) {
           // Only add items that don't already exist in initial content
           if (!itemsMap.has(item.id)) {
-            itemsMap.set(item.id, item);
+            itemsMap.set(item.id, normalizeStackItemSize(item));
             maxZIndex = Math.max(maxZIndex, item.zIndex);
           }
         }
@@ -1613,7 +1621,7 @@ export const useCanvasState = (initialItems: CanvasItem[] = []) => {
       // while async hydration is still in progress.
       for (const [id, item] of stateRef.current.items.entries()) {
         if (!itemsMap.has(id)) {
-          itemsMap.set(id, item);
+          itemsMap.set(id, normalizeStackItemSize(item));
           maxZIndex = Math.max(maxZIndex, item.zIndex);
         }
       }

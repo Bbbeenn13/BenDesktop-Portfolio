@@ -1,4 +1,5 @@
 import type { CanvasItem, Position, ViewportState } from "@/canvas/types/canvas";
+import { STACK_COVER_SIZE } from "@/canvas/stack-sizing";
 
 const SCENE_PADDING_PX = 40;
 const MIN_SCENE_AXIS_PX = 300;
@@ -22,7 +23,7 @@ export interface ExpandedContentBounds {
 
 const FALLBACK_CARD_SIZE: Record<string, { width: number; height: number }> = {
   about: { width: 240, height: 430 },
-  cover: { width: 300, height: 300 },
+  cover: STACK_COVER_SIZE,
   email: { width: 220, height: 80 },
   funproject: { width: 240, height: 240 },
   image: { width: 220, height: 220 },
@@ -32,7 +33,7 @@ const FALLBACK_CARD_SIZE: Record<string, { width: number; height: number }> = {
   resume: { width: 240, height: 440 },
   socials: { width: 220, height: 100 },
   stickynote: { width: 200, height: 200 },
-  swagcover: { width: 300, height: 300 },
+  swagcover: STACK_COVER_SIZE,
   video: { width: 320, height: 180 },
 };
 
@@ -50,14 +51,14 @@ const getCanvasItemSize = (item: CanvasItem) => {
 
   if (item.kind === "projectstack") {
     return {
-      width: item.cover.size.width ?? 240,
-      height: item.cover.size.height ?? 340,
+      width: item.cover.size.width ?? STACK_COVER_SIZE.width,
+      height: item.cover.size.height ?? STACK_COVER_SIZE.height,
     };
   }
 
   return {
-    width: item.cover.size.width ?? 300,
-    height: item.cover.size.height ?? 300,
+    width: item.cover.size.width ?? STACK_COVER_SIZE.width,
+    height: item.cover.size.height ?? STACK_COVER_SIZE.height,
   };
 };
 

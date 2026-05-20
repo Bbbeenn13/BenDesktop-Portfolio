@@ -25,6 +25,7 @@ import {
 import type { FanConfig } from "@/lib/fan";
 import { computeRepulsionOffsets } from "@/lib/repulsion";
 import type { CanvasItem, Position } from "@/canvas/types/canvas";
+import { STACK_COVER_SIZE } from "@/canvas/stack-sizing";
 import {
   LAYER_CANVAS_ACTIVE,
   LAYER_CANVAS_BACKDROP,
@@ -116,8 +117,8 @@ const getAllItemsBounds = (
       itemMaxX = pos.x + width;
       itemMaxY = pos.y + height;
     } else if (item.kind === "projectstack") {
-      const coverWidth = item.cover?.size?.width ?? 200;
-      const coverHeight = item.cover?.size?.height ?? 200;
+      const coverWidth = item.cover?.size?.width ?? STACK_COVER_SIZE.width;
+      const coverHeight = item.cover?.size?.height ?? STACK_COVER_SIZE.height;
       itemMaxX = pos.x + coverWidth;
       itemMaxY = pos.y + coverHeight;
 
@@ -137,8 +138,8 @@ const getAllItemsBounds = (
         }
       }
     } else if (item.kind === "swagstack") {
-      const coverWidth = item.cover?.size?.width ?? 300;
-      const coverHeight = item.cover?.size?.height ?? 300;
+      const coverWidth = item.cover?.size?.width ?? STACK_COVER_SIZE.width;
+      const coverHeight = item.cover?.size?.height ?? STACK_COVER_SIZE.height;
       itemMaxX = pos.x + coverWidth;
       itemMaxY = pos.y + coverHeight;
 
@@ -260,8 +261,8 @@ const getStackPresentationBounds = (
     };
   }
 
-  const coverWidth = item.cover?.size.width ?? 300;
-  const coverHeight = item.cover?.size.height ?? 300;
+  const coverWidth = item.cover?.size.width ?? STACK_COVER_SIZE.width;
+  const coverHeight = item.cover?.size.height ?? STACK_COVER_SIZE.height;
   let minX = 0;
   let minY = 0;
   let maxX = coverWidth;

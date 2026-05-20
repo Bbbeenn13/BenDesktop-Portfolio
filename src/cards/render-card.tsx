@@ -14,6 +14,7 @@ import { SwagCoverCard } from "@/cards/stack/swag-cover/swag-cover-card";
 import { CoverCard } from "@/cards/work/cover/cover-card";
 import { FunProjectCard } from "@/cards/work/fun-project/fun-project-card";
 import { ProjectCard } from "@/cards/work/project/project-card";
+import { PROJECT_STACK_CARD_SIZE, STACK_COVER_SIZE } from "@/canvas/stack-sizing";
 import { tw } from "@/lib/utils";
 
 interface RenderCardProps {
@@ -53,8 +54,8 @@ const RenderCardComponent = ({
     const fallbackSizeByKind: Partial<
       Record<CardInstance["kind"], { width?: number; height?: number }>
     > = {
-      cover: { width: 240, height: 340 },
-      project: { width: 350, height: 360 },
+      cover: STACK_COVER_SIZE,
+      project: PROJECT_STACK_CARD_SIZE,
       resume: { width: 240, height: 440 },
       about: { width: 240, height: 430 },
       email: { width: 320 },
@@ -63,7 +64,7 @@ const RenderCardComponent = ({
       profilepic: { width: 220, height: 220 },
       macbook: { width: 420, height: 280 },
       funproject: { width: 240, height: 360 },
-      swagcover: { width: 300, height: 300 },
+      swagcover: STACK_COVER_SIZE,
       text: { width: 280, height: 180 },
     };
 
