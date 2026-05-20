@@ -51,7 +51,7 @@ interface SwagGroupProps {
   onCardHeightMeasured?: (cardId: string, height: number) => void;
   setRootRef?: (el: HTMLDivElement | null) => void;
   stackIndex: number;
-  visualScale?: number;
+  visualScale?: number | string;
   instantResize?: boolean;
 }
 
@@ -155,7 +155,7 @@ export const SwagGroup = ({
       },
     });
   const hoverPerspective = useStackHoverPerspective({
-    enabled: !isDragging && !isExpanded,
+    enabled: !(isDragging || isExpanded),
     maxLiftPx: 1.1,
     perspectivePx: 900,
   });

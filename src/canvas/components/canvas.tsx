@@ -8,6 +8,7 @@ import {
   useMemo,
   useRef,
   useState,
+  type CSSProperties,
   type WheelEvent,
 } from "react";
 import { fanConfigAtom } from "@/context/atoms";
@@ -51,7 +52,7 @@ const WHEEL_SCALE_MIN = 0.97;
 const WHEEL_SCALE_MAX = 1.03;
 const WHEEL_VISUAL_SCALE_MIN = 0.2;
 const WHEEL_VISUAL_SCALE_MAX = 5;
-const WHEEL_VISUAL_COMMIT_DELAY_MS = 140;
+const WHEEL_VISUAL_COMMIT_DELAY_MS = 220;
 const CANVAS_BACKDROP_OPACITY = 0.8;
 const CANVAS_BACKDROP_SIZE = 100_000;
 const STACK_PRESENTATION_SAFE_PADDING = 32;
@@ -428,7 +429,7 @@ export const Canvas = ({ initialItems }: CanvasProps) => {
   const wheelCommitTimeoutsRef = useRef(
     new Map<string, ReturnType<typeof setTimeout>>()
   );
-  const wheelVisualFrameRef = useRef<number | null>(null);
+  const wheelVisualElementsRef = useRef(new Map<string, HTMLDivElement>());
   useEffect(() => {
     itemsRef.current = state.items;
     expandedStackIdRef.current = state.expandedStackId;
@@ -573,9 +574,7 @@ export const Canvas = ({ initialItems }: CanvasProps) => {
         clearTimeout(timeout);
       }
       wheelCommitTimeoutsRef.current.clear();
-      if (wheelVisualFrameRef.current !== null) {
-        cancelAnimationFrame(wheelVisualFrameRef.current);
-      }
+      wheelVisualElementsRef.current.clear();
     };
   }, []);
 
@@ -892,24 +891,23 @@ export const Canvas = ({ initialItems }: CanvasProps) => {
     [state.expandedStackId, state.items]
   );
 
-  const scheduleVisualScalePaint = useCallback(() => {
-    if (wheelVisualFrameRef.current !== null) {
-      return;
-    }
-
-    wheelVisualFrameRef.current = requestAnimationFrame(() => {
-      wheelVisualFrameRef.current = null;
-      setVisualScaleByItemId(new Map(wheelScaleFactorsRef.current));
-    });
-  }, []);
-
   const commitWheelVisualScale = useCallback(
     (itemId: string) => {
       const finalScale = wheelScaleFactorsRef.current.get(itemId) ?? 1;
       wheelScaleFactorsRef.current.delete(itemId);
       wheelCommitTimeoutsRef.current.delete(itemId);
+      wheelVisualElementsRef.current
+        .get(itemId)
+        ?.style.setProperty("--wheel-visual-scale", "1");
 
-      setVisualScaleByItemId(new Map(wheelScaleFactorsRef.current));
+      setVisualScaleByItemId((prev) => {
+        if (!prev.has(itemId)) {
+          return prev;
+        }
+        const next = new Map(prev);
+        next.delete(itemId);
+        return next;
+      });
 
       if (Math.abs(finalScale - 1) < 0.0005) {
         return;
@@ -967,7 +965,19 @@ export const Canvas = ({ initialItems }: CanvasProps) => {
         WHEEL_VISUAL_SCALE_MAX
       );
       wheelScaleFactorsRef.current.set(itemId, nextVisualScale);
-      scheduleVisualScalePaint();
+      const visualElement = wheelVisualElementsRef.current.get(itemId);
+      if (visualElement) {
+        visualElement.style.setProperty(
+          "--wheel-visual-scale",
+          String(nextVisualScale)
+        );
+      } else {
+        setVisualScaleByItemId((prev) => {
+          const next = new Map(prev);
+          next.set(itemId, nextVisualScale);
+          return next;
+        });
+      }
 
       const existingTimeout = wheelCommitTimeoutsRef.current.get(itemId);
       if (existingTimeout) {
@@ -979,7 +989,23 @@ export const Canvas = ({ initialItems }: CanvasProps) => {
       }, WHEEL_VISUAL_COMMIT_DELAY_MS);
       wheelCommitTimeoutsRef.current.set(itemId, commitTimeout);
     },
-    [commitWheelVisualScale, scheduleVisualScalePaint]
+    [commitWheelVisualScale]
+  );
+
+  const setWheelVisualElementRef = useCallback(
+    (itemId: string, element: HTMLDivElement | null) => {
+      if (element) {
+        wheelVisualElementsRef.current.set(itemId, element);
+        element.style.setProperty(
+          "--wheel-visual-scale",
+          String(wheelScaleFactorsRef.current.get(itemId) ?? 1)
+        );
+        return;
+      }
+
+      wheelVisualElementsRef.current.delete(itemId);
+    },
+    []
   );
 
   useEffect(() => {
@@ -1055,10 +1081,12 @@ export const Canvas = ({ initialItems }: CanvasProps) => {
         key={item.id}
         className="absolute top-0 left-0 will-change-transform"
         style={{
+          "--wheel-visual-scale": visualScaleByItemId.get(item.id) ?? 1,
           transformOrigin: "center center",
           zIndex: itemZIndex,
-        }}
+        } as CSSProperties}
         initial={false}
+        ref={(element) => setWheelVisualElementRef(item.id, element)}
         onPointerDownCapture={(event) => {
           if (event.button === 0 || event.pointerType === "touch") {
             selectItem(item.id);
@@ -1082,7 +1110,7 @@ export const Canvas = ({ initialItems }: CanvasProps) => {
           onToggleExpanded={getToggleExpandedCallback(item.id)}
           repulsionOffset={repulsionOffsets.get(item.id) ?? ZERO_OFFSET}
           scale={canvasViewport.scale}
-          visualScale={visualScaleByItemId.get(item.id) ?? 1}
+          visualScale="var(--wheel-visual-scale)"
           instantResize={instantResizeItemIds.has(item.id)}
         />
       </motion.div>

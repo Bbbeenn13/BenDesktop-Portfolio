@@ -151,7 +151,7 @@ interface CardStackProps {
   onDragEnd?: () => void;
   onCardHeightMeasured?: (cardId: string, height: number) => void;
   setRootRef?: (el: HTMLDivElement | null) => void;
-  visualScale?: number;
+  visualScale?: number | string;
   instantResize?: boolean;
 }
 
@@ -266,7 +266,7 @@ export const CardStack = ({
       },
     });
   const hoverPerspective = useStackHoverPerspective({
-    enabled: !isDragging && !isExpanded,
+    enabled: !(isDragging || isExpanded),
     maxLiftPx: 1.1,
     perspectivePx: 900,
   });

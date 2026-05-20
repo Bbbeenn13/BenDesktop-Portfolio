@@ -26,7 +26,7 @@ interface SingleCardItemProps {
   onActivate?: () => void;
   onSelect?: () => void;
   setRootRef?: (el: HTMLDivElement | null) => void;
-  visualScale?: number;
+  visualScale?: number | string;
   instantResize?: boolean;
 }
 
@@ -202,7 +202,9 @@ export const SingleCardItem = ({
           width: item.card.size.width ?? "auto",
         }}
         transition={
-          isDragging || visualScale !== 1 ? TRANSITIONS.none : SPRING_PRESETS.quick
+          isDragging || visualScale !== 1
+            ? TRANSITIONS.none
+            : SPRING_PRESETS.quick
         }
       >
         <motion.div

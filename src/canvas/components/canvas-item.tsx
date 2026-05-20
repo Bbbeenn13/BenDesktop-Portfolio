@@ -25,7 +25,7 @@ interface CanvasItemRendererProps {
   onActivate?: () => void;
   onSelect?: () => void;
   setRootRef?: (el: HTMLDivElement | null) => void;
-  visualScale?: number;
+  visualScale?: number | string;
   instantResize?: boolean;
 }
 
