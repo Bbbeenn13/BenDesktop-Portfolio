@@ -156,9 +156,9 @@ export const SwagGroup = ({
     });
   const hoverPerspective = useStackHoverPerspective({
     enabled: !isDragging,
-    maxLiftPx: 1.1,
-    maxRotateDeg: 0.25,
-    perspectivePx: 900,
+    maxLiftPx: 0.7,
+    maxRotateDeg: 0.08,
+    perspectivePx: 1400,
   });
 
   // 鍚屾椂澶勭悊 pointerdown 浜嬩欢锛岄槻姝㈢敾甯冨钩绉?

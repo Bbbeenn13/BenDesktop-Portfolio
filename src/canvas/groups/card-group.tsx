@@ -267,9 +267,9 @@ export const CardStack = ({
     });
   const hoverPerspective = useStackHoverPerspective({
     enabled: !isDragging,
-    maxLiftPx: 1.1,
-    maxRotateDeg: 0.25,
-    perspectivePx: 900,
+    maxLiftPx: 0.7,
+    maxRotateDeg: 0.08,
+    perspectivePx: 1400,
   });
 
   const handleCardMeasure = useCallback(
