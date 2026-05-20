@@ -441,10 +441,7 @@ export const CardStack = ({
             {projectsWithSizes.map((card, index) => {
               const offset = offsets[index] ?? { x: 0, y: 0 };
               const colInRow = index % EXPAND_MAX_PER_ROW;
-              const fanRotate =
-                isExpanded && stack.cover
-                  ? (colInRow + 1) * fanConfig.rotateStepDeg
-                  : 0;
+              const fanRotate = 0;
               const fanArcY =
                 isExpanded && stack.cover
                   ? (colInRow + 1) ** 2 * fanConfig.arcStepPx

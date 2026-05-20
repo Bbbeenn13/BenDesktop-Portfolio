@@ -278,7 +278,7 @@ const getStackPresentationBounds = (
       }
 
       const colInRow = index % EXPAND_MAX_PER_ROW;
-      const rotationDeg = (colInRow + 1) * fanConfig.rotateStepDeg;
+      const rotationDeg = 0;
       const fanArcY = (colInRow + 1) ** 2 * fanConfig.arcStepPx;
       const cardWidth = card.size.width ?? 350;
       const cardHeight = card.size.height ?? 360;
@@ -315,7 +315,7 @@ const getStackPresentationBounds = (
         row * (SWAG_ITEM_SIZE + fanConfig.expandRowGapPx) +
         (colInRow + 1) ** 2 * fanConfig.arcStepPx;
       const itemSize = SWAG_ITEM_SIZE * SWAG_EXPANDED_ITEM_SCALE;
-      const rotationDeg = (colInRow + 1) * fanConfig.rotateStepDeg;
+      const rotationDeg = 0;
       const rotated = getRotatedBoundingBox(itemSize, itemSize, rotationDeg);
       const extraWidth = Math.max(0, rotated.width - itemSize);
 

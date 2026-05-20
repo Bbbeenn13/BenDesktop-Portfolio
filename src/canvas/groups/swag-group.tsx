@@ -119,7 +119,7 @@ export const SwagGroup = ({
         verticalOffset + row * (SWAG_ITEM_SIZE + fanConfig.expandRowGapPx);
 
       // Fan effect calculations (same as card-group)
-      const fanRotate = (colInRow + 1) * fanConfig.rotateStepDeg;
+      const fanRotate = 0;
       const fanArcY = (colInRow + 1) ** 2 * fanConfig.arcStepPx;
 
       // Collapsed position: stacked under cover

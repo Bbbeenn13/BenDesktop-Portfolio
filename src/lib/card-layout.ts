@@ -69,7 +69,7 @@ export const getOffsets = (
 
     const cardHeight = card.size.height ?? 360;
     const cardWidth = card.size.width ?? 350;
-    const rotationDeg = (col + 1) * fanConfig.rotateStepDeg;
+    const rotationDeg = 0;
     const { width: bboxWidth, height: bboxHeight } = getRotatedBoundingBox(
       cardWidth,
       cardHeight,

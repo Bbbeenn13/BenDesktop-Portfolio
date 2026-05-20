@@ -54,11 +54,8 @@ const getExpandedBoundingBox = (
     const cardHeight = card.size.height ?? 360;
     const cardWidth = card.size.width ?? 350;
 
-    // For expanded cards, calculate rotation based on position in row
-    // Row 0: first 3 cards get 0.5, 1.0, 1.5 deg rotation
-    // Row 1: next 3 cards get 0.5, 1.0, 1.5 deg rotation, etc.
     const colIndex = i % 3;
-    const rotationDeg = (colIndex + 1) * fanConfig.rotateStepDeg;
+    const rotationDeg = 0;
 
     const { width: bboxWidth, height: bboxHeight } = getRotatedBoundingBox(
       cardWidth,
