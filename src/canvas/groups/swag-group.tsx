@@ -190,8 +190,6 @@ export const SwagGroup = ({
       onMouseDown={handleMouseDown}
       onPointerCancel={handlePointerUp}
       onPointerDown={handlePointerDown}
-      onPointerLeave={hoverPerspective.onPointerLeave}
-      onPointerMove={hoverPerspective.onPointerMove}
       onPointerUp={handlePointerUp}
       onTouchStart={handleMouseDown}
       ref={setRootRef}
@@ -226,10 +224,7 @@ export const SwagGroup = ({
               }
         }
       >
-        <div
-          className="absolute top-0 left-0 h-full w-full"
-          style={hoverPerspective.style}
-        >
+        <div className="absolute top-0 left-0 h-full w-full">
           {/* Cover Card - 灏侀潰鍗＄墖 */}
           <motion.div
             animate={{
@@ -252,6 +247,8 @@ export const SwagGroup = ({
                 clientY: e.clientY,
               };
             }}
+            onPointerLeave={hoverPerspective.onPointerLeave}
+            onPointerMove={hoverPerspective.onPointerMove}
             onPointerUp={(e) => {
               const start = cardPointerDownRef.current;
               cardPointerDownRef.current = null;
@@ -281,7 +278,7 @@ export const SwagGroup = ({
               delay: 0.3 + stackIndex * 0.05,
             }}
           >
-            <div className="relative">
+            <div className="relative" style={hoverPerspective.style}>
               <RenderCard
                 card={cardWithSize}
                 instantResize={instantResize}
