@@ -266,10 +266,10 @@ export const CardStack = ({
       },
     });
   const hoverPerspective = useStackHoverPerspective({
-    enabled: !isDragging,
-    maxLiftPx: isExpanded ? 2.4 : 1.8,
-    maxRotateDeg: isExpanded ? 0.3 : 0.5,
-    perspectivePx: isExpanded ? 1050 : 780,
+    enabled: !isDragging && !isExpanded,
+    maxLiftPx: 1.1,
+    maxRotateDeg: 0.18,
+    perspectivePx: 900,
   });
 
   const handleCardMeasure = useCallback(

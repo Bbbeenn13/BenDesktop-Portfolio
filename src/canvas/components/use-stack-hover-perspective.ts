@@ -16,9 +16,9 @@ interface StackHoverPerspectiveState {
 
 const DEFAULT_OPTIONS: Required<StackHoverPerspectiveOptions> = {
   enabled: true,
-  maxLiftPx: 18,
-  maxRotateDeg: 10,
-  perspectivePx: 850,
+  maxLiftPx: 1.2,
+  maxRotateDeg: 0.25,
+  perspectivePx: 900,
 };
 
 const RESTING_STATE: StackHoverPerspectiveState = {

@@ -155,10 +155,10 @@ export const SwagGroup = ({
       },
     });
   const hoverPerspective = useStackHoverPerspective({
-    enabled: !isDragging,
-    maxLiftPx: isExpanded ? 2.2 : 1.8,
-    maxRotateDeg: isExpanded ? 0.25 : 0.45,
-    perspectivePx: isExpanded ? 1100 : 820,
+    enabled: !isDragging && !isExpanded,
+    maxLiftPx: 1.1,
+    maxRotateDeg: 0.18,
+    perspectivePx: 900,
   });
 
   // 鍚屾椂澶勭悊 pointerdown 浜嬩欢锛岄槻姝㈢敾甯冨钩绉?
