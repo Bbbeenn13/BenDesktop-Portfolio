@@ -289,7 +289,7 @@ export const SwagGroup = ({
               />
             </div>
             {stackTitle && (
-              <div className="pointer-events-none absolute top-[calc(100%+24px)] right-0 left-0 mx-auto w-max max-w-full px-2.5 py-1 font-medium text-[11px] text-foreground1">
+              <div className="pointer-events-none absolute top-[calc(100%+10px)] right-0 w-max max-w-full px-2.5 py-1 text-right font-medium text-[11px] text-foreground1">
                 <span className="block truncate">{stackTitle}</span>
               </div>
             )}
