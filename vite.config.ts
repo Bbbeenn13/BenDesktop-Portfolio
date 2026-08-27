@@ -321,10 +321,11 @@ const MIME_EXTENSION_MAP: Record<string, string> = {
 };
 
 const stringifyForTs = (value: unknown) =>
-  JSON.stringify(value, null, 2).replace(
-    /"__ASSET_IMPORT_([A-Za-z0-9_]+)__"/g,
-    "$1"
-  );
+  JSON.stringify(value, null, 2)
+    .replace(/"__ASSET_IMPORT_([A-Za-z0-9_]+)__"/g, "$1")
+    // Un-quote keys so `kind: "projectstack"` keeps its literal type instead
+    // of widening to string (CanvasItem's discriminated union requires it).
+    .replace(/^(\s+)"([A-Za-z0-9_]+)":/g, '$1$2:');
 
 const sanitizeSlug = (value: string, fallback: string) => {
   const slug = value
@@ -582,7 +583,7 @@ const writeSolidifiedBrowserLayout = (
     ? maxZIndex
     : items.length;
   const importLines = registry.getImportLines();
-  const content = `${importLines ? `${importLines}\n` : ""}import type { CanvasItem, ViewportState } from "@/types/canvas";
+  const content = `${importLines ? `${importLines}\n` : ""}import type { CanvasItem, ViewportState } from "@/canvas/types/canvas";
 
 export const solidifiedBrowserItems = ${stringifyForTs(normalizedItems)} satisfies CanvasItem[];
 
@@ -616,7 +617,7 @@ const writeDefaultBgmTracks = (tracks: unknown[]) => {
   });
 
   const importLines = registry.getImportLines();
-  const content = `${importLines ? `${importLines}\n` : ""}import type { BgmTrack } from "@/lib/bgm-storage";
+  const content = `${importLines ? `${importLines}\n` : ""}import type { BgmTrack } from "@/canvas/persistence/bgm-storage";
 
 export const defaultBgmTracks = ${stringifyForTs(normalizedTracks)} satisfies BgmTrack[];
 `;
