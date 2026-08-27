@@ -56,3 +56,41 @@ Verification:
 
 Next:
 - Continue with another low-risk card slice only after a visual check, or commit this small card-structure checkpoint first.
+
+## 2026-05-19 - Git Repository Baseline
+
+Context: The project had been developed against browser-persisted state and local file copies; it needed a version-controlled baseline before further iteration.
+
+Change:
+- Initialized the git repository on `main` with the initial commit "BenDesktop Portfolio".
+- Committed the source-backed layout data, canvas module structure, and card stack slice from the earlier checkpoints.
+
+## 2026-05-20 - Stack Visual Tuning Series
+
+Context: With the structure settled, the focus moved to how stacked cards (swag stacks / case-study stacks) look and respond on the canvas.
+
+Change (17 commits, all on `main`):
+- Fixed swag stack cover image updates.
+- Reduced card hover tilt; disabled canvas parallax for expanded stacks.
+- Removed rotation from expanded stacks and stack hover; later reintroduced a subtler global hover rotation.
+- Unified stack display sizing; smoothed alt-wheel item scaling.
+- Moved stack titles below covers, right-aligned them, and tightened title spacing.
+- Final state: cover-only tilt split from a toned-down global stack hover perspective (`034f483`).
+
+Verification:
+- Visually confirmed after each step (the series includes one revert of an over-aggressive tilt).
+
+## 2026-08-26 - Environment Migration & Layout Re-export
+
+Context: The project directory moved from the old WSL location (`/mnt/d/Zhuobin Vide Coding/PROJECT/...`) to `D:\Dev-Workspace\Portfolio-BenDesktop` on Windows. The copied `node_modules` carried stale absolute paths (pnpm symlinks and bin shims pointed at the old location), so `pnpm dev` failed with `MODULE_NOT_FOUND`.
+
+Change:
+- Reinstalled dependencies from scratch (`rm -rf node_modules && pnpm install`); dev server runs at `http://localhost:5176`.
+- Re-exported the browser layout via the dev-only Export Layout flow: new/updated case-study assets (github-stuff, japan-tourism-pic, rendering-output, space-design-stuff covers) and a swag asset folder, plus regenerated `solidified-browser-layout.ts` and `default-bgm-tracks.ts`.
+
+Verification:
+- Dev server smoke test: `/`, `/src/main.tsx`, `/src/App.tsx` all return 200.
+- The re-export initially failed `pnpm build`: the Export Layout codegen in `vite.config.ts` still emitted pre-migration import paths (`@/types/canvas`, `@/lib/bgm-storage`) and JSON-quoted keys that widened `kind` to `string`, breaking the `CanvasItem` discriminated union.
+- Fixed the generator (correct `@/canvas/*` paths + un-quoted object keys in `stringifyForTs`) and applied the same fixes to the two generated files.
+- `pnpm test` passed: 22 files, 212 tests.
+- `pnpm build` passed.
