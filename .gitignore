@@ -25,6 +25,10 @@ coverage
 
 .opencode
 
+# Editor/indexing tooling
+.codegraph
+.cursor
+
 # Git worktrees
 .worktrees
 worktrees
